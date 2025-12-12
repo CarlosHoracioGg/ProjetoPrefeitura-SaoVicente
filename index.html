@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observatório do Turismo - São Vicente</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-red: #DC143C;
+            --primary-gold: #FFD700;
+            --ocean-blue: #1E90FF;
+            --sand-beige: #F4E4C1;
+            --dark-text: #2C3E50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #B91028 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="%23ffffff"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="%23ffffff"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23ffffff"/></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .header-title {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-title p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .subtitle-badge {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--dark-text);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 3rem 0;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Dashboard Card */
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .dashboard-card:hover::before {
+            left: 100%;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(220, 20, 60, 0.2);
+            border-color: var(--primary-red);
+        }
+
+        .dashboard-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-card:hover .dashboard-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .dashboard-card h3 {
+            color: var(--dark-text);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Icon Colors */
+        .icon-red { color: var(--primary-red); }
+        .icon-gold { color: var(--primary-gold); }
+        .icon-blue { color: var(--ocean-blue); }
+        .icon-green { color: #28A745; }
+        .icon-purple { color: #9B59B6; }
+        .icon-orange { color: #FF8C00; }
+        .icon-teal { color: #20C997; }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-text) 0%, #1a252f 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title h1 {
+                font-size: 1.8rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .logo-container img {
+                max-width: 140px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+        .dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+        .dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+        .dashboard-card:nth-child(4) { animation-delay: 0.4s; }
+        .dashboard-card:nth-child(5) { animation-delay: 0.5s; }
+        .dashboard-card:nth-child(6) { animation-delay: 0.6s; }
+        .dashboard-card:nth-child(7) { animation-delay: 0.7s; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.png" alt="Prefeitura Municipal de São Vicente">
+            </div>
+            <div class="header-title">
+                <h1>Observatório do Turismo</h1>
+                <p>São Vicente - A Primeira Cidade do Brasil</p>
+                <span class="subtitle-badge">
+                    <i class="bi bi-water"></i> Praias | <i class="bi bi-clock-history"></i> História | <i class="bi bi-graph-up-arrow"></i> Dados
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container">
+            <div class="dashboard-grid">
+
+                <!-- Airbnb -->
+                <a href="https://app.fabric.microsoft.com/view?r=eyJrIjoiMzMzOTY4MTktOTc3Mi00NzEzLTkxMDMtOWVmMGFkZTcxZjIxIiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9" target="_blank" class="dashboard-card">
+                    <i class="bi bi-house-heart-fill dashboard-icon icon-red"></i>
+                    <h3>Airbnb</h3>
+                </a>
+
+                <!-- Ocupação Hoteleira 
+                <a href="#" target="_blank" class="dashboard-card">
+                    <i class="bi bi-building-fill dashboard-icon icon-blue"></i>
+                    <h3>Ocupação Hoteleira</h3>
+                </a>
+                -->
+                <!-- Cadastur -->
+                <a href="https://app.fabric.microsoft.com/view?r=eyJrIjoiMzUzOGMxZTEtNDljYS00ZjBmLWI4MzgtNWUxMDYyOTE0OGQxIiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9" target="_blank" class="dashboard-card">
+                    <i class="bi bi-card-checklist dashboard-icon icon-gold"></i>
+                    <h3>Cadastur</h3>
+                </a>
+
+                <!-- ISS -->
+                <a href="https://app.fabric.microsoft.com/view?r=eyJrIjoiMmZiODM0ZmQtNDllNi00NjhkLTg5Y2QtYzdhODAyZjkxYTc1IiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9" target="_blank" class="dashboard-card">
+                    <i class="bi bi-currency-dollar dashboard-icon icon-green"></i>
+                    <h3>ISS</h3>
+                </a>
+
+                <!-- Pesquisa de Demanda Turistica 2023 - 2024 -->
+                <a href="https://app.fabric.microsoft.com/view?r=eyJrIjoiYTc0NzkyMDAtNmUwYi00OWQzLTk4YzktMTI0MjgzMTAyZTMzIiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9" target="_blank" class="dashboard-card">
+                    <i class="bi bi-briefcase-fill dashboard-icon icon-red"></i>
+                    <h3>Pesquisa de Demanda Turistica 2023 - 2024</h3>
+                </a>
+
+                <!-- Pesquisa de Demanda Turistica 2024 - 2025 -->
+                <a href="https://app.fabric.microsoft.com/view?r=eyJrIjoiNWFkNGM3OTYtZjNjYS00YjdkLWE5OTItOTM2Mzc3ZTU5MTU2IiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9" target="_blank" class="dashboard-card">
+                    <i class="bi bi-briefcase-fill dashboard-icon icon-purple"></i>
+                    <h3>Pesquisa de Demanda Turistica 2024 - 2025</h3>
+                </a>
+
+                <!-- Fluxo de entrada de Veículos -->
+                <a href="https://app.fabric.microsoft.com/view?r=eyJrIjoiZDBkN2U3YzQtNzAwMi00YzgwLWI1YTAtZDZjMDIyZmNlNDNjIiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9" target="_blank" class="dashboard-card">
+                    <i class="bi bi-bus-front-fill dashboard-icon icon-orange"></i>
+                    <h3>Fluxo de entrada de Veículos</h3>
+                </a>
+
+                <!-- Estradas 
+                <a href="#" target="_blank" class="dashboard-card">
+                    <i class="bi bi-sign-turn-right-fill dashboard-icon icon-teal"></i>
+                    <h3>Estradas</h3>
+                </a>
+                -->
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p><i class="bi bi-shield-fill-check"></i> Prefeitura Municipal de São Vicente - Observatório do Turismo</p>      
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.7;">
+                Desenvolvido pelo aluno Carlos Eduardo - Curso Técnico em Desenvolvimento de Sistemas - CECAP São Vicente
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.7;">
+                Dashboard desenvolvida pela Prefeitura de São Vicente
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.7;">
+                © 2025 - Todos os direitos reservados
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script>
+        // Adiciona efeito de hover suave
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+
+        // Adiciona feedback visual ao clicar
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Cria efeito de ripple
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(220, 20, 60, 0.5)';
+                ripple.style.width = ripple.style.height = '100px';
+                ripple.style.left = e.offsetX - 50 + 'px';
+                ripple.style.top = e.offsetY - 50 + 'px';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Adiciona animação de ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
